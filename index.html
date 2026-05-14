@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>My Schedule</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JS -->
+  <script src="clock.js" defer></script>
+  <script src="coins.js" defer></script>
+  <script src="schedule.js" defer></script>
+  <script src="homework.js" defer></script>
+  <script src="archive.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- タブ -->
+  <div class="top-tabs">
+
+    <button onclick="showTab('schedule-tab')">
+      📅 スケジュール
+    </button>
+
+    <button onclick="showTab('weather-tab')">
+      ☀ 天気
+    </button>
+
+    <button onclick="showTab('template-tab')">
+      📚 テンプレ
+    </button>
+
+    <button onclick="showTab('homework-tab')">
+      📝 提出物
+    </button>
+
+    <button onclick="showTab('archive-tab')">
+      📦 アーカイブ
+    </button>
+
+    <button onclick="showTab('game-tab')">
+      🎮 ゲーム
+    </button>
+
+  </div>
+
+  <!-- スケジュール -->
+  <div id="schedule-tab"
+    class="tab-content">
+
+    <div class="container">
+
+      <h1>今日のスケジュール</h1>
+
+      <!-- コイン -->
+      <div class="coin-area">
+
+        <div id="study-coin">
+          📚 0
+        </div>
+
+        <div id="game-coin">
+          🎮 0
+        </div>
+
+      </div>
+
+      <!-- 時計 -->
+      <div id="clock"></div>
+
+      <!-- プログレス -->
+      <div class="progress-container">
+
+        <div id="progress-bar"></div>
+
+      </div>
+
+      <!-- 予定追加 -->
+      <div class="add-task">
+
+        <input
+          type="time"
+          id="start-time"
+        >
+
+        <input
+          type="time"
+          id="end-time"
+        >
+
+        <input
+          type="text"
+          id="task-name"
+          placeholder="予定"
+        >
+
+        <select id="task-color">
+
+          <option value="#60a5fa">
+            青
+          </option>
+
+          <option value="#4ade80">
+            緑
+          </option>
+
+          <option value="#f472b6">
+            ピンク
+          </option>
+
+          <option value="#a78bfa">
+            紫
+          </option>
+
+        </select>
+
+        <button onclick="addTask()">
+          追加
+        </button>
+
+      </div>
+
+      <!-- スケジュール一覧 -->
+      <div class="schedule"></div>
+
+    </div>
+
+  </div>
+
+  <!-- 天気 -->
+  <div id="weather-tab"
+    class="tab-content hidden">
+
+    <div class="container">
+
+      <h1>☀ 天気モード</h1>
+
+      <button onclick="setWeather('normal')">
+        通常
+      </button>
+
+      <button onclick="setWeather('sunny')">
+        ☀ 晴れ
+      </button>
+
+      <button onclick="setWeather('rainy')">
+        ☂ 雨
+      </button>
+
+      <button onclick="setWeather('cloudy')">
+        ☁ 曇り
+      </button>
+
+      <button onclick="setWeather('snowy')">
+        ❄ 雪
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- テンプレ -->
+  <div id="template-tab"
+    class="tab-content hidden">
+
+    <div class="container">
+
+      <h1>📚 テンプレ</h1>
+
+      <button onclick="loadWeekdayTemplate()">
+        平日
+      </button>
+
+      <button onclick="loadSaturdayTemplate()">
+        土曜
+      </button>
+
+      <button onclick="loadSundayTemplate()">
+        日曜
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- 提出物 -->
+  <div id="homework-tab"
+    class="tab-content hidden">
+
+    <div class="container">
+
+      <h1>📝 提出物</h1>
+
+      <!-- 入力 -->
+      <div class="homework-form">
+
+        <input
+          type="text"
+          id="hw-name"
+          placeholder="提出物名"
+        >
+
+        <input
+          type="number"
+          id="hw-amount"
+          placeholder="合計量"
+        >
+
+        <input
+          type="date"
+          id="hw-start"
+        >
+
+        <input
+          type="date"
+          id="hw-end"
+        >
+
+        <input
+          type="number"
+          id="hw-holiday"
+          placeholder="休む日数"
+        >
+
+        <button onclick="addHomework()">
+          追加
+        </button>
+
+      </div>
+
+      <!-- 今日やる量 -->
+      <div id="daily-homework"></div>
+
+      <!-- 提出物一覧 -->
+      <div id="homework-list"></div>
+
+    </div>
+
+  </div>
+
+  <!-- アーカイブ -->
+  <div id="archive-tab"
+    class="tab-content hidden">
+
+    <div class="container">
+
+      <h1>📦 アーカイブ</h1>
+
+      <div id="archive-list"></div>
+
+    </div>
+
+  </div>
+
+  <!-- ゲーム -->
+  <div id="game-tab"
+    class="tab-content hidden">
+
+    <div class="container">
+
+      <h1>🎮 ゲーム</h1>
+
+      <button
+        class="game-button"
+        onclick="addGameCoin()"
+      >
+        🪙 コイン回収
+      </button>
+
+      <button
+        class="game-button"
+        onclick="addStudyCoin()"
+      >
+        ⚡ 反射神経
+      </button>
+
+      <button
+        class="game-button"
+        onclick="addGameCoin()"
+      >
+        👾 敵よけ
+      </button>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
